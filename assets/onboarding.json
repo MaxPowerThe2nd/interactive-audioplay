@@ -1,0 +1,96 @@
+{
+  "onboardingId": "default",
+  "steps": [
+    {
+      "id": "welcome",
+      "type": "system_dialog",
+      "lines": [
+        {
+          "type": "system",
+          "text": "Herzlich willkommen. Dies ist ein interaktives Hörspiel-Abenteuer — du hörst eine Geschichte und steuerst sie mit deiner Stimme. Du kannst also gerne jederzeit deine Augen dabei schließen."
+        },
+        {
+          "type": "system",
+          "text": "Im Spiel bekommst du jederzeit eine Liste von Befehlen. Sprich einen Befehl und das System reagiert sofort. Wenn dein Befehl erkannt wurde, hörst du dieses Signal:"
+        },
+        {
+          "type": "sfx",
+          "file": "assets/scenes/schiff_unterdeck/audio/sfx/command_signal.mp3",
+          "displayText": "[Signal ertönt]"
+        },
+        {
+          "type": "system",
+          "text": "Lass uns das kurz ausprobieren. Sage jetzt \"Befehle\":"
+        }
+      ],
+      "waitFor": "befehle"
+    },
+    {
+      "id": "commands_demo",
+      "type": "system_dialog",
+      "lines": [
+        {
+          "type": "sfx",
+          "file": "assets/scenes/schiff_unterdeck/audio/sfx/command_signal.mp3",
+          "displayText": "[Signal ertönt]"
+        },
+        {
+          "type": "system",
+          "text": "Aktuelle Befehle:"
+        },
+        {
+          "type": "command_list",
+          "commands": ["Witz erzählen", "Singen", "Drohen"]
+        },
+        {
+          "type": "system",
+          "text": "Diese Befehle kannst du jederzeit wieder abrufen — sag einfach \"Befehle\". Probier einen aus:"
+        }
+      ],
+      "waitFor": "any_command"
+    },
+    {
+      "id": "confirm_command",
+      "type": "system_dialog",
+      "lines": [
+        {
+          "type": "sfx",
+          "file": "assets/scenes/schiff_unterdeck/audio/sfx/command_signal.mp3",
+          "displayText": "[Signal ertönt]"
+        },
+        {
+          "type": "system",
+          "text": "Gut gemacht. Im Spiel wird jeder Befehl eine echte Wirkung haben."
+        },
+        {
+          "type": "system",
+          "text": "Noch zwei wichtige Kommandos:"
+        },
+        {
+          "type": "system",
+          "text": "Sage \"Befehle\" — um deine Optionen jederzeit abzurufen."
+        },
+        {
+          "type": "system",
+          "text": "Sage \"Weiter\" — um einen Dialog zu überspringen den du bereits kennst."
+        },
+        {
+          "type": "system",
+          "text": "Bereit? Sage \"Weiter\" um zu beginnen."
+        }
+      ],
+      "waitFor": "weiter"
+    },
+    {
+      "id": "start",
+      "type": "system_dialog",
+      "lines": [
+        {
+          "type": "system",
+          "text": "Dein Abenteuer beginnt. Viel Erfolg."
+        }
+      ],
+      "waitFor": null
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+:root {
+  color-scheme: dark;
+  --bg: #070b14;
+  --panel: #101727;
+  --panel-strong: #15203a;
+  --text: #f3f5f9;
+  --muted: #9bb3cf;
+  --accent: #7fc1ff;
+  --success: #6bd982;
+  --warning: #ffba63;
+  --danger: #ff6f6f;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #17243f 0%, var(--bg) 45%);
+  color: var(--text);
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 24px auto;
+}
+
+.app-header {
+  margin-bottom: 18px;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(15, 23, 44, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.game-area {
+  display: grid;
+  gap: 18px;
+}
+
+.chat-panel,
+.control-panel {
+  background: rgba(15, 23, 44, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.chat-content {
+  min-height: 420px;
+  max-height: 68vh;
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+.chat-line {
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.chat-line span {
+  display: inline-block;
+}
+
+.line-held {
+  color: #e5f1ff;
+}
+
+.line-held::before {
+  content: "Held: ";
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.line-wachter {
+  color: #f0d2b3;
+}
+
+.line-wachter::before {
+  content: "Wächter: ";
+  font-weight: 700;
+  color: #ffcc80;
+}
+
+.line-system {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.line-sfx,
+.line-music,
+.line-state,
+.line-pause,
+.line-command-list {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.line-sfx::before {
+  content: "🔊 ";
+}
+
+.line-music::before {
+  content: "🎵 ";
+}
+
+.line-state::before {
+  content: "⚡ ";
+}
+
+.line-pause {
+  color: #9bb3cf;
+}
+
+.command-panel,
+.state-panel {
+  margin-bottom: 16px;
+}
+
+.state-label,
+.command-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.state-text {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 16px;
+  min-height: 80px;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.command-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.command-button,
+.send-button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  background: #1f3255;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.command-button:hover:not(:disabled),
+.send-button:hover {
+  transform: translateY(-1px);
+  background: #27406f;
+}
+
+.command-button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.input-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+#command-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(10, 17, 31, 0.95);
+}
+
+#command-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.send-button {
+  min-width: 110px;
+  background: var(--accent);
+  color: #07111f;
+}
+
+@media (min-width: 800px) {
+  .game-area {
+    grid-template-columns: 1.5fr 0.9fr;
+  }
+
+  .chat-panel {
+    min-height: 680px;
+  }
+}

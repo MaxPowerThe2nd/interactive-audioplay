@@ -1,0 +1,321 @@
+{
+  "sceneId": "schiff_unterdeck",
+  "onboarding": "default",
+  "intro": {
+    "ambience": [
+      {
+        "id": "sea_waves",
+        "file": "assets/scenes/schiff_unterdeck/audio/ambience/sea_waves.mp3",
+        "type": "loop",
+        "volume": 0.03
+      },
+      {
+        "id": "adventure_music",
+        "file": "assets/scenes/schiff_unterdeck/audio/ambience/adventure_music.mp3",
+        "type": "loop",
+        "volume": 0.05
+      },
+      {
+        "id": "water_drip",
+        "file": "assets/scenes/schiff_unterdeck/audio/sfx/water_drip.mp3",
+        "type": "random",
+        "intervalMinMs": 7000,
+        "intervalMaxMs": 10000,
+        "volume": 0.2
+      }
+    ],
+    "delayMs": 6000,
+    "lines": [
+      {
+        "type": "dialog",
+        "speaker": "held",
+        "text": "Wie bin ich hier nur gelandet? Ich wollte doch nur ein paar Kokusnüsse für die süße Schimpansenfamilie sammeln.      Verdammt! Man hat mich gefesselt. Diese Schweine haben mich gefangen genommen. Wär ich doch nur in meinem Dorf geblieben. Dabei hasse ich Kokusnüsse. Und der fette Kerl da gegenüber von mir sieht nicht so aus, als ob er mit mir auf ein Glas Rum anstoßen möchte. Ich muss hier unbedingt raus, ans Deck und dann ab in ein Beiboot. Hmmm.. Er trägt einen Säbel an seinem Gürtel.",
+        "audio": "assets/scenes/schiff_unterdeck/audio/intro/held/Intro.mp3"
+      },
+      {
+        "type": "dialog",
+        "speaker": "wächter",
+        "text": "Na mein Kleiner? Wie gefällt dir unsere kleine Schiffsreise? Falls du Durst hast kannst du gerne von der Pfütze da vorne ein bisschen schlüfern. Hehehe. Sei ganz entspannt, bald sind wir am Ziel. Dann schicken wir dich auf eine wunderschöne Tauchreise. Nur ohne Sauerstoffflasche. Grüß mir die Fische und vor allem die süßen Haie. Muhahahahahah.",
+        "audio": "assets/scenes/schiff_unterdeck/audio/intro/waechter/intro.mp3"
+      }
+    ]
+  },
+  "states": {
+    "s0": {
+      "description": "Wächter wach, Held gefesselt, Ausgangslage"
+    },
+    "s1": {
+      "description": "Wächter abgelenkt und entspannt, verwundbar fürs Einschlafen"
+    },
+    "s2": {
+      "description": "Wächter schläft, maximal verwundbar"
+    },
+    "s3": {
+      "description": "Wächter benommen, auf Pfütze ausgerutscht, Säbel am Boden — WIN"
+    }
+  },
+  "responses": {
+    "s0_tellJoke": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Ich seh doch, eigentlich möchtest du lieber auf einer Insel in der Hängematte liegen und aus Kokusnüssen schlürfen. Du bist doch kein Seeräuber. Apropos, kennst du den schon? Was sollte man nie zu einem Piraten mit Augenklappe sagen? Lass uns das unter 4 Augen besprechen!",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s0_tellJoke/held/S0_Witz_Held.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Muahaha, der war gut. Dabei bespricht man sich als Pirat beim Kielholen der Gefangenen besser oder? Das war die Pointe stimmts? Hihihihi. Schade um dich, du wärst ein guter Ersatz für unseren Papageien gewesen.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s0_tellJoke/waechter/S0_Witz_Waechter.mp3"
+
+        },
+        {
+          "type": "sfx",
+          "file": "assets/scenes/schiff_unterdeck/audio/sfx/yawn.mp3"
+        },
+        {
+          "type": "state",
+          "transition": "s1"
+        }
+      ]
+    },
+    "s0_sing": {
+      "lines": [
+        {
+          "type": "ambience_fadeout",
+          "id": "adventure_music",
+          "durationMs": 1500
+        },
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "My loneliness is killin' me, and I must confess, I still believe. When I'm not with you, I lose my mind. Give me a sign. Hit me, baby, one more time.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s0_sing/held/S0_Singen_Held.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Auuus, das ist ja schrecklich. Grauenvoll. Das singt der Boss jeden Tag unter der Dusche. Wenn dir dein Leben lieb ist, dann hörst du auf der Stelle auf. Außerdem bin ich mehr der Backstreet Boys Typ.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s0_sing/waechter/S0_Singen_Waechter.mp3"
+        },
+        {
+          "type": "ambience_fadein",
+          "id": "adventure_music",
+          "durationMs": 1500,
+          "volume": 0.01
+        }
+      ]
+    },
+    "s0_threaten": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Ich glaube du weißt nicht mit wem du dich hier anlegst. Ich bin Harry Hanson, von Hanson Und Söhne. Wir machen kurzen Prozess mit Piratengesindel wie dir. Ich berufe mich auf Paragraph 47b des Internationalen Seerechtsabkommens von Port Royale, Absatz 3, Unterabsatz 12c: Die widerrechtliche Fesselung einer Person auf hoher See, insbesondere wenn diese Person Kokusnüsse für eine Schimpansenfamilie sammeln wollte, wird mit einer Geldstrafe von nicht weniger als 3000 Dublonen oder ersatzweise 47 Fässern Rum bestraft.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s0_threaten/held/p1.wav"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Und laut Paragraph 19a der Allgemeinen Freibeutervereinigung, Unterausschuss für Berufsehre und Standeswürde, Absatz 2, Ziffer 1: wird jede vorsätzliche oder fahrlässige Herabwürdigung eines ordentlich eingetragenen Freibeuters durch Verwendung des Begriffs Pirat, Gesindel oder verwandter Begriffe als schwere Beleidigung des Berufsstandes angesehen und mit dem Tode bestraft, sofern kein beglaubigter Entschuldigungsbrief innerhalb von 24 Stunden vorgelegt wird. Hast du einen Entschuldigungsbrief? Dachte ich mir.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s0_threaten/waechter/S0_Drohen_Waechter.mp3"
+
+        },
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Verdammt, er hat recht!",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s0_threaten/held/p2.mp3"
+        }
+      ]
+    },
+    "s1_tellJoke": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Kennst du den schon? Was sagt der große Stift zum kleinen Stift?",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_tellJoke/held/p1.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Wachsmalstift?",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_tellJoke/waechter/p1.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Ähh.. ja.. genau.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_tellJoke/held/p2.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Versteh ich nicht.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_tellJoke/waechter/p2.mp3"
+        },
+        {
+          "type": "sfx",
+          "file": "assets/scenes/schiff_unterdeck/audio/sfx/yawn.mp3"
+        }
+      ]
+    },
+    "s1_sing": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Weißt du, wie viel Sternlein stehen an dem blauen Himmelszelt. Weißt du, wie viel Wolken gehen weithin über alle Welt.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_sing/held/S1_Singen_Held.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Chrrrr. Das hat mir unser Papagei immer vorgesungen. Gott hab ihn selig, der kleine Tibo.. chrrr. Das wird dein letztes Lied gewesen sein, hehe.. schnarch.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_sing/waechter/S1_Singen_Waechter.mp3"
+        },
+        {
+          "type": "state",
+          "transition": "s2"
+        }
+      ]
+    },
+    "s1_threaten": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Sei kein Narr. Meine Leute haben sich längst auf die Suche nach mir gemacht. Wenn ich mich länger als 12 Stunden nicht melde, schicken sie 10 Suchtrupps los. Und dann will ich nicht in deiner Haut stecken.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_threaten/held/S1_Drohen_Held.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Gähn, soso, deine Leute. Ich bin gespannt, ob sie auch 30 Jahre bei der CIA wie bei uns gearbeitet haben.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s1_threaten/waechter/S1_Drohen_Waechter.mp3"
+        },
+        {
+          "type": "state",
+          "transition": "s0"
+        }
+      ]
+    },
+    "s2_tellJoke": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Na bitte, Schachmatt. Gegen meinen Charme kommt niemand an. Der Fettsack schnarcht genau so hässlich wie die Bulldogge meiner Exfreundin. Ich glaub er hieß Pumpernickel.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_tellJoke/held/S2_Witz_Held_p1.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Hihihi, Pumpernickel, ich kann nicht mehr. Hehehe, Pumpernickel.. äh was? Achso, du bists nur. Ich hab irgendwie Hunger bekommen.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_tellJoke/waechter/S2_Witz_Waechter.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Mist, ich hatte ihn schon.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_tellJoke/held/p2.mp3"
+
+        },
+        {
+          "type": "state",
+          "transition": "s1"
+        }
+      ]
+    },
+    "s2_sing": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Weißt du, wie viel Sternlein stehen an dem blauen Himmelszelt. Weißt du, wie viel Wolken gehen weithin über alle Welt.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_sing/held/S2_Singen_Held.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Schnarch.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_sing/waechter/p1.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Der schläft tief und fest.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_sing/held/p2.mp3"
+        }
+      ]
+    },
+    "s2_threaten": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Arrr, wenn dein Boss erfährt, dass du hier schläfst, lässt er dich kielholen, du Hund. Ich gehe zu ihm.",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_threaten/held/S2_Drohen_Held.mp3"
+        },
+        {
+          "type": "dialog",
+          "speaker": "wächter",
+          "text": "Bsss, zzz was? Nein! Warte, das wirst du bleiben lassen!",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s2_threaten/waechter/S2_Drohen_Waechter.mp3"
+        },
+        {
+          "type": "state",
+          "transition": "s3"
+        }
+      ]
+    },
+    "s3_end": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "held",
+          "text": "Endlich ist der Fettsack außer Gefecht. Ein Lob auf die undichten Schiffswracks. Hopp, hopp, gleich hab ichs. Geschafft! Jetzt bloß hier weg!",
+          "audio": "assets/scenes/schiff_unterdeck/audio/s3_end/held/S3_Ende_Held.mp3"
+        },
+        {
+          "type": "sound",
+          "file": "assets/scenes/schiff_unterdeck/audio/music/victory.mp3"
+        },
+        {
+          "type": "system",
+          "text": "Glückwunsch! Du hast die Szene erfolgreich abgeschlossen."
+        }
+      ]
+    },
+    "unknown_command": {
+      "lines": [
+        {
+          "type": "dialog",
+          "speaker": "system",
+          "text": "Das habe ich nicht verstanden. Sage Befehle um die verfügbaren Aktionen zu hören.",
+          "audio": ""
+        }
+      ]
+    }
+  },
+  "stateSounds": {
+    "s0": null,
+    "s1": {
+      "file": "assets/scenes/schiff_unterdeck/audio/sfx/yawn.mp3",
+      "intervalType": "random",
+      "intervalMinMs": 8000,
+      "intervalMaxMs": 12000,
+      "volume": 0.7
+    },
+    "s2": {
+      "file": "assets/scenes/schiff_unterdeck/audio/sfx/snore.mp3",
+      "intervalType": "random",
+      "intervalMinMs": 5000,
+      "intervalMaxMs": 10000,
+      "volume": 0.2
+    },
+    "s3": null
+  }
+}

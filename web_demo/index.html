@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Game Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Audio-Textadventure Demo</h1>
+      <p>Teste den Spielablauf als reine Textsimulation.</p>
+    </header>
+
+    <main class="game-area">
+      <section class="chat-panel" id="chat-panel">
+        <div class="chat-header">
+          <span>Dialogverlauf</span>
+          <span id="status-text">Lade...</span>
+        </div>
+        <div class="chat-content" id="chat"></div>
+      </section>
+
+      <section class="control-panel">
+        <div class="state-panel">
+          <div class="state-label">Aktueller Zustand</div>
+          <div id="state-text" class="state-text">Lade Szene...</div>
+        </div>
+
+        <div class="command-panel">
+          <div class="command-label">Befehle</div>
+          <div id="command-buttons" class="command-buttons"></div>
+        </div>
+
+        <div class="input-panel">
+          <input id="command-input" type="text" placeholder="Befehl eingeben..." autocomplete="off" />
+          <button id="send-button" class="send-button">Senden</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

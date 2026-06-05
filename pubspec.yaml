@@ -1,0 +1,57 @@
+name: audio_game
+description: Ein interaktives Audio-Textadventure als Flutter App.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=2.19.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_tts: ^3.5.0
+  just_audio: ^0.9.40
+  audio_session: ^0.1.21
+  vosk_flutter_fixed: ^0.1.4
+  wakelock_plus: ^1.0.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mockito: ^5.4.4
+  build_runner: ^2.4.9
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models/vosk-model-small-de-0.15/
+    - assets/models/vosk-model-small-de-0.15/am/
+    - assets/models/vosk-model-small-de-0.15/conf/
+    - assets/models/vosk-model-small-de-0.15/graph/
+    - assets/models/vosk-model-small-de-0.15/ivector/
+    - assets/sounds/
+    - assets/onboarding.json
+    - assets/scenes/schiff_unterdeck/schiff_unterdeck.json
+    - assets/scenes/schiff_unterdeck/audio/ambience/
+    - assets/scenes/schiff_unterdeck/audio/sfx/
+    - assets/scenes/schiff_unterdeck/audio/music/
+    - assets/scenes/schiff_unterdeck/audio/intro/held/
+    - assets/scenes/schiff_unterdeck/audio/intro/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s0_tellJoke/held/
+    - assets/scenes/schiff_unterdeck/audio/s0_tellJoke/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s0_sing/held/
+    - assets/scenes/schiff_unterdeck/audio/s0_sing/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s0_threaten/held/
+    - assets/scenes/schiff_unterdeck/audio/s0_threaten/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s1_tellJoke/held/
+    - assets/scenes/schiff_unterdeck/audio/s1_tellJoke/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s1_sing/held/
+    - assets/scenes/schiff_unterdeck/audio/s1_sing/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s1_threaten/held/
+    - assets/scenes/schiff_unterdeck/audio/s1_threaten/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s2_tellJoke/held/
+    - assets/scenes/schiff_unterdeck/audio/s2_tellJoke/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s2_sing/held/
+    - assets/scenes/schiff_unterdeck/audio/s2_sing/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s2_threaten/held/
+    - assets/scenes/schiff_unterdeck/audio/s2_threaten/waechter/
+    - assets/scenes/schiff_unterdeck/audio/s3_end/held/
